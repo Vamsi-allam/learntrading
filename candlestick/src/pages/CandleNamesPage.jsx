@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './CandleNamesPage.css'
 import dojiImage from '../assets/Dojicandle.png'
 import dragonflyImage from '../assets/DragonflyDoji.png'
@@ -258,6 +258,27 @@ function CandleImage({ type }) {
 
 function CandleNamesPage() {
   const [selectedCandle, setSelectedCandle] = useState(null)
+
+  useEffect(() => {
+    // when modal opens, ensure its scroll is at top so title/description are visible
+    if (selectedCandle) {
+      // defer to next tick so modal exists in DOM
+      setTimeout(() => {
+        const el = document.querySelector('.modal-card')
+        if (el) el.scrollTop = 0
+      }, 0)
+    }
+  }, [selectedCandle])
+
+  useEffect(() => {
+    // prevent background scrolling while modal open
+    if (selectedCandle) {
+      const prev = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      return () => { document.body.style.overflow = prev }
+    }
+    return undefined
+  }, [selectedCandle])
 
   function scrollToSection(id) {
     const el = document.getElementById(id)
