@@ -251,6 +251,27 @@
   font-size: clamp(1.6rem, 3vw, 2.4rem);
 }
 
+#single-candles {
+  padding-top: 12px;
+  scroll-margin-top: 110px;
+}
+
+#single-candles .section-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+#single-candles .section-title h1 {
+  color: #2dd4bf;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
 .section-title h1 {
   margin: 0;
   font-family: var(--heading);
@@ -283,6 +304,8 @@
   box-shadow: var(--shadow);
   text-align: left;
 }
+
+.family-card { position: relative; }
 
 .candle-image {
   position: relative;
@@ -357,6 +380,29 @@
   color: #cbd5e1;
   line-height: 1.7;
 }
+
+.download-icon {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-grid;
+  place-items: center;
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: #2dd4bf; /* icon color */
+  border-radius: 0;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+.download-icon svg { display: block; color: inherit; width: 20px; height: 20px; transition: transform 120ms ease; }
+
+@media (max-width: 640px) {
+  .download-icon { position: static; margin-top: 8px; }
+}
+
+.download-icon:hover svg { transform: scale(1.08); }
 
 .modal-backdrop {
   position: fixed;

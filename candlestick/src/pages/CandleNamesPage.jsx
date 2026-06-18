@@ -16,6 +16,14 @@ import bullishMarubozuImage from '../assets/Bullish-Marubozu.png'
 import bearishMarubozuImage from '../assets/Bearish-Marubozu.png'
 import openingMarubozuImage from '../assets/Opening-Marubozu.png'
 import closingMarubozuImage from '../assets/Closing-Marubozu.png'
+import longBullishImage from '../assets/Long-Bullish-Candle.png'
+import longBearishImage from '../assets/Long-Bearish-Candle.png'
+import shortBullishImage from '../assets/Short-Bullish-Candle.png'
+import shortBearishImage from '../assets/Short-Bearish-Candle.png'
+import highWaveImage from '../assets/High-Wave-Candle.png'
+import umbrellaImage from '../assets/Umbrella-Candle.png'
+import shavenHeadImage from '../assets/Shaven-Head-Candle.png'
+import shavenBottomImage from '../assets/Shaven-Bottom-Candle.png'
 
 const dojiFamily = [
   {
@@ -109,6 +117,80 @@ const spinningTopFamily = [
   },
 ]
 
+const singleCandles = [
+  {
+    name: 'Long Bullish Candle',
+    type: 'longbullish',
+    description: 'A long-bodied bullish candle indicating strong buying pressure during the period.',
+  },
+  {
+    name: 'Long Bearish Candle',
+    type: 'longbearish',
+    description: 'A long-bodied bearish candle indicating strong selling pressure during the period.',
+  },
+  {
+    name: 'Short Bullish Candle',
+    type: 'shortbullish',
+    description: 'A short-bodied bullish candle indicating mild buying pressure.',
+  },
+  {
+    name: 'Short Bearish Candle',
+    type: 'shortbearish',
+    description: 'A short-bodied bearish candle indicating mild selling pressure.',
+  },
+  {
+    name: 'High Wave Candle',
+    type: 'highwave',
+    description: 'A candle with long upper and lower wicks and a small body, indicating volatility and indecision.',
+  },
+  {
+    name: 'Umbrella Candle',
+    type: 'umbrella',
+    description: 'A candle with a long lower wick and small body near the top — can signal bullish reversal.',
+  },
+  {
+    name: 'Shaven Head Candle',
+    type: 'shavenhead',
+    description: 'A candle with no upper wick, indicating strong continuation to the upside during the period.',
+  },
+  {
+    name: 'Shaven Bottom Candle',
+    type: 'shavenbottom',
+    description: 'A candle with no lower wick, indicating strong continuation to the downside during the period.',
+  },
+]
+
+const globalImageMap = {
+  doji: dojiImage,
+  dragonfly: dragonflyImage,
+  gravestone: gravestoneImage,
+  longlegged: longLeggedImage,
+  fourprice: fourPriceImage,
+  rickshaw: rickshawImage,
+  hammer: hammerImage,
+  invertedhammer: invertedHammerImage,
+  hangingman: hangingManImage,
+  shootingstar: shootingStarImage,
+  bullishmarubozu: bullishMarubozuImage,
+  bearishmarubozu: bearishMarubozuImage,
+  openingmarubozu: openingMarubozuImage,
+  closingmarubozu: closingMarubozuImage,
+  bullishspinningtop: bullishSpinningTopImage,
+  bearishspinningtop: bearishSpinningTopImage,
+  longbullish: longBullishImage,
+  longbearish: longBearishImage,
+  shortbullish: shortBullishImage,
+  shortbearish: shortBearishImage,
+  highwave: highWaveImage,
+  umbrella: umbrellaImage,
+  shavenhead: shavenHeadImage,
+  shavenbottom: shavenBottomImage,
+}
+
+function getImageSrc(type) {
+  return globalImageMap[type] || dojiImage
+}
+
 function CandleImage({ type }) {
   const imageMap = {
     doji: dojiImage,
@@ -127,6 +209,14 @@ function CandleImage({ type }) {
     closingmarubozu: closingMarubozuImage,
     bullishspinningtop: bullishSpinningTopImage,
     bearishspinningtop: bearishSpinningTopImage,
+    longbullish: longBullishImage,
+    longbearish: longBearishImage,
+    shortbullish: shortBullishImage,
+    shortbearish: shortBearishImage,
+    highwave: highWaveImage,
+    umbrella: umbrellaImage,
+    shavenhead: shavenHeadImage,
+    shavenbottom: shavenBottomImage,
   }
 
   const altMap = {
@@ -146,6 +236,14 @@ function CandleImage({ type }) {
     closingmarubozu: 'Closing Marubozu candle',
     bullishspinningtop: 'Bullish Spinning Top candle',
     bearishspinningtop: 'Bearish Spinning Top candle',
+    longbullish: 'Long Bullish candle',
+    longbearish: 'Long Bearish candle',
+    shortbullish: 'Short Bullish candle',
+    shortbearish: 'Short Bearish candle',
+    highwave: 'High Wave candle',
+    umbrella: 'Umbrella candle',
+    shavenhead: 'Shaven Head candle',
+    shavenbottom: 'Shaven Bottom candle',
   }
 
   const imageSrc = imageMap[type] || dojiImage
@@ -212,6 +310,19 @@ function CandleNamesPage() {
                 >
                   <CandleImage type={candle.type} />
                 </button>
+              <a
+                className="download-icon"
+                href={getImageSrc(candle.type)}
+                download={`${candle.type}.png`}
+                aria-label={`Download ${candle.name}`}
+                rel="noopener noreferrer"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M12 3v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M5 12l7 7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M21 21H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </a>
               <p>{candle.description}</p>
             </article>
           ))}
@@ -234,6 +345,19 @@ function CandleNamesPage() {
                 >
                   <CandleImage type={candle.type} />
                 </button>
+              <a
+                className="download-icon"
+                href={getImageSrc(candle.type)}
+                download={`${candle.type}.png`}
+                aria-label={`Download ${candle.name}`}
+                rel="noopener noreferrer"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M12 3v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M5 12l7 7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M21 21H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </a>
               <p>{candle.description}</p>
             </article>
           ))}
@@ -256,6 +380,19 @@ function CandleNamesPage() {
                 >
                   <CandleImage type={candle.type} />
                 </button>
+              <a
+                className="download-icon"
+                href={getImageSrc(candle.type)}
+                download={`${candle.type}.png`}
+                aria-label={`Download ${candle.name}`}
+                rel="noopener noreferrer"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M12 3v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M5 12l7 7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M21 21H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </a>
               <p>{candle.description}</p>
             </article>
           ))}
@@ -278,6 +415,54 @@ function CandleNamesPage() {
                 >
                   <CandleImage type={candle.type} />
                 </button>
+              <a
+                className="download-icon"
+                href={getImageSrc(candle.type)}
+                download={`${candle.type}.png`}
+                aria-label={`Download ${candle.name}`}
+                rel="noopener noreferrer"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M12 3v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M5 12l7 7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M21 21H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </a>
+              <p>{candle.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="single-candles" className="family-section" aria-label="Single candles">
+        <div className="section-title">
+          <h1>Single candles</h1>
+        </div>
+
+        <div className="family-grid">
+          {singleCandles.map((candle) => (
+            <article key={candle.name} className="family-card">
+              <button
+                type="button"
+                className="candle-image-button"
+                onClick={() => setSelectedCandle(candle)}
+                aria-label={`Open details for ${candle.name}`}
+              >
+                <CandleImage type={candle.type} />
+              </button>
+              <a
+                className="download-icon"
+                href={getImageSrc(candle.type)}
+                download={`${candle.type}.png`}
+                aria-label={`Download ${candle.name}`}
+                rel="noopener noreferrer"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M12 3v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M5 12l7 7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M21 21H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </a>
               <p>{candle.description}</p>
             </article>
           ))}
