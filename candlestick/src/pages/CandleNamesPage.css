@@ -181,10 +181,74 @@
   font-size: clamp(1.6rem, 3vw, 2.4rem);
 }
 
+/* Make Hammer family heading match Doji family styling */
+#hammer-family .section-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+#hammer-family .section-title h1 {
+  color: #2dd4bf;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
 /* Ensure section isn't hidden behind fixed header when scrolled */
 #doji-family {
   padding-top: 12px;
   scroll-margin-top: 110px;
+}
+
+#hammer-family {
+  padding-top: 12px;
+  scroll-margin-top: 110px;
+}
+
+#marubozu-family {
+  padding-top: 12px;
+  scroll-margin-top: 110px;
+}
+
+#marubozu-family .section-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+#marubozu-family .section-title h1 {
+  color: #2dd4bf;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+#spinningtop-family {
+  padding-top: 12px;
+  scroll-margin-top: 110px;
+}
+
+#spinningtop-family .section-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+#spinningtop-family .section-title h1 {
+  color: #2dd4bf;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
 }
 
 .section-title h1 {

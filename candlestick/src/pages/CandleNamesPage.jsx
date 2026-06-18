@@ -6,6 +6,16 @@ import gravestoneImage from '../assets/GravestoneDoji.png'
 import longLeggedImage from '../assets/Long-leggedDoji.png'
 import fourPriceImage from '../assets/Four-priceDoji.png'
 import rickshawImage from '../assets/Rickshaw-Man.png'
+import hammerImage from '../assets/Hammer.png'
+import invertedHammerImage from '../assets/InvertedHammer.png'
+import hangingManImage from '../assets/HangingMan.png'
+import shootingStarImage from '../assets/Shooting-Star.png'
+import bullishSpinningTopImage from '../assets/Bullish-Spinning-Top.png'
+import bearishSpinningTopImage from '../assets/Bearish-Spinning-Top.png'
+import bullishMarubozuImage from '../assets/Bullish-Marubozu.png'
+import bearishMarubozuImage from '../assets/Bearish-Marubozu.png'
+import openingMarubozuImage from '../assets/Opening-Marubozu.png'
+import closingMarubozuImage from '../assets/Closing-Marubozu.png'
 
 const dojiFamily = [
   {
@@ -40,6 +50,65 @@ const dojiFamily = [
   },
 ]
 
+const hammerFamily = [
+  {
+    name: 'Hammer',
+    type: 'hammer',
+    description: 'A bullish reversal pattern with a small body and long lower wick.',
+  },
+  {
+    name: 'Inverted Hammer',
+    type: 'invertedhammer',
+    description: 'Looks like the hammer but upside down; can signal bullish reversal after a downtrend.',
+  },
+  {
+    name: 'Hanging Man',
+    type: 'hangingman',
+    description: 'A bearish reversal that appears after an uptrend; looks like a hammer.',
+  },
+  {
+    name: 'Shooting Star',
+    type: 'shootingstar',
+    description: 'A bearish reversal with a small body and long upper wick, often at market tops.',
+  },
+]
+
+const marubozuFamily = [
+  {
+    name: 'Bullish Marubozu',
+    type: 'bullishmarubozu',
+    description: 'A strong bullish candle with no wicks, indicating buyers in control.',
+  },
+  {
+    name: 'Bearish Marubozu',
+    type: 'bearishmarubozu',
+    description: 'A strong bearish candle with no wicks, indicating sellers in control.',
+  },
+  {
+    name: 'Opening Marubozu',
+    type: 'openingmarubozu',
+    description: 'A candle with no wick at the open side, showing momentum that started at open.',
+  },
+  {
+    name: 'Closing Marubozu',
+    type: 'closingmarubozu',
+    description: 'A candle with no wick at the close side, showing momentum that continued until close.',
+  },
+]
+
+const spinningTopFamily = [
+  {
+    name: 'Bullish Spinning Top',
+    type: 'bullishspinningtop',
+    description: 'Small body with wicks on both sides; indicates indecision but can be bullish in context.',
+  },
+  {
+    name: 'Bearish Spinning Top',
+    type: 'bearishspinningtop',
+    description: 'Small-bodied candle with upper and lower wicks; indicates indecision, bearish in context.',
+  },
+]
+
 function CandleImage({ type }) {
   const imageMap = {
     doji: dojiImage,
@@ -48,6 +117,16 @@ function CandleImage({ type }) {
     longlegged: longLeggedImage,
     fourprice: fourPriceImage,
     rickshaw: rickshawImage,
+    hammer: hammerImage,
+    invertedhammer: invertedHammerImage,
+    hangingman: hangingManImage,
+    shootingstar: shootingStarImage,
+    bullishmarubozu: bullishMarubozuImage,
+    bearishmarubozu: bearishMarubozuImage,
+    openingmarubozu: openingMarubozuImage,
+    closingmarubozu: closingMarubozuImage,
+    bullishspinningtop: bullishSpinningTopImage,
+    bearishspinningtop: bearishSpinningTopImage,
   }
 
   const altMap = {
@@ -57,6 +136,16 @@ function CandleImage({ type }) {
     longlegged: 'Long-Legged Doji candle',
     fourprice: 'Four-Price Doji candle',
     rickshaw: 'Rickshaw-Man candle',
+    hammer: 'Hammer candle',
+    invertedhammer: 'Inverted Hammer candle',
+    hangingman: 'Hanging Man candle',
+    shootingstar: 'Shooting Star candle',
+    bullishmarubozu: 'Bullish Marubozu candle',
+    bearishmarubozu: 'Bearish Marubozu candle',
+    openingmarubozu: 'Opening Marubozu candle',
+    closingmarubozu: 'Closing Marubozu candle',
+    bullishspinningtop: 'Bullish Spinning Top candle',
+    bearishspinningtop: 'Bearish Spinning Top candle',
   }
 
   const imageSrc = imageMap[type] || dojiImage
@@ -97,6 +186,9 @@ function CandleNamesPage() {
             </button>
             <div className="dropdown-menu" role="menu">
               <button type="button" role="menuitem" onClick={() => scrollToSection('doji-family')}>Doji family</button>
+              <button type="button" role="menuitem" onClick={() => scrollToSection('hammer-family')}>Hammer family</button>
+              <button type="button" role="menuitem" onClick={() => scrollToSection('marubozu-family')}>Marubozu family</button>
+              <button type="button" role="menuitem" onClick={() => scrollToSection('spinningtop-family')}>Spinning Top family</button>
             </div>
           </div>
           <span>Patterns</span>
@@ -111,6 +203,72 @@ function CandleNamesPage() {
 
         <div className="family-grid">
           {dojiFamily.map((candle) => (
+            <article key={candle.name} className="family-card">
+              <button
+                  type="button"
+                  className="candle-image-button"
+                  onClick={() => setSelectedCandle(candle)}
+                  aria-label={`Open details for ${candle.name}`}
+                >
+                  <CandleImage type={candle.type} />
+                </button>
+              <p>{candle.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="hammer-family" className="family-section" aria-label="Hammer family candles">
+        <div className="section-title">
+          <h1>Hammer family</h1>
+        </div>
+
+        <div className="family-grid">
+          {hammerFamily.map((candle) => (
+            <article key={candle.name} className="family-card">
+              <button
+                  type="button"
+                  className="candle-image-button"
+                  onClick={() => setSelectedCandle(candle)}
+                  aria-label={`Open details for ${candle.name}`}
+                >
+                  <CandleImage type={candle.type} />
+                </button>
+              <p>{candle.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="marubozu-family" className="family-section" aria-label="Marubozu family candles">
+        <div className="section-title">
+          <h1>Marubozu family</h1>
+        </div>
+
+        <div className="family-grid">
+          {marubozuFamily.map((candle) => (
+            <article key={candle.name} className="family-card">
+              <button
+                  type="button"
+                  className="candle-image-button"
+                  onClick={() => setSelectedCandle(candle)}
+                  aria-label={`Open details for ${candle.name}`}
+                >
+                  <CandleImage type={candle.type} />
+                </button>
+              <p>{candle.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="spinningtop-family" className="family-section" aria-label="Spinning Top family candles">
+        <div className="section-title">
+          <h1>Spinning Top family</h1>
+        </div>
+
+        <div className="family-grid">
+          {spinningTopFamily.map((candle) => (
             <article key={candle.name} className="family-card">
               <button
                   type="button"
