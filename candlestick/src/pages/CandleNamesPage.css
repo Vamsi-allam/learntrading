@@ -398,6 +398,112 @@
 
 .download-icon svg { display: block; color: inherit; width: 20px; height: 20px; transition: transform 120ms ease; }
 
+/* Modal backdrop and card */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2,6,23,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  padding: 28px;
+}
+
+.modal-card {
+  position: relative;
+  background: linear-gradient(180deg, #0b1220, #09101a);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 18px;
+  padding: 20px 22px 28px 22px;
+  box-shadow: 0 20px 60px rgba(2,6,23,0.7);
+  max-width: min(920px, 96vw);
+  width: 100%;
+  max-height: 86vh;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  border: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  font-size: 20px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+/* download icon inside modal */
+.modal-download {
+  position: absolute;
+  top: 12px;
+  right: 56px; /* just left of close button */
+  color: #2dd4bf;
+  background: transparent;
+  text-decoration: none;
+  display: inline-grid;
+  place-items: center;
+  z-index: 70;
+}
+.modal-download svg { width: 20px; height: 20px; }
+.modal-download:hover svg { transform: scale(1.08); }
+
+/* Modal-specific image sizing: contain and limit height so description remains visible */
+.modal-card .candle-image {
+  min-height: auto;
+  background: transparent;
+  inset: 0;
+}
+
+.modal-card .candle-photo {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(60vh);
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Ensure heading and description are visible and readable */
+.modal-card h2 {
+  margin: 0;
+  color: #f8fafc;
+  font-family: var(--heading);
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.modal-card p { color: #cbd5e1; margin: 0; text-align: center; }
+
+@media (max-width: 640px) {
+  .modal-card {
+    max-width: 100vw;
+    max-height: 100vh;
+    height: 100vh;
+    border-radius: 0.6rem;
+    padding: 14px;
+  }
+  .modal-card .candle-photo { max-height: calc(56vh); }
+  .modal-close { top: 8px; right: 8px; }
+}
+
+/* hide scrollbar visually but allow scrolling inside modal */
+.modal-card {
+  -ms-overflow-style: none; /* IE 10+ */
+  scrollbar-width: none; /* Firefox */
+}
+.modal-card::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
 @media (max-width: 640px) {
   .download-icon { position: static; margin-top: 8px; }
 }
